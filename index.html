@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaEdge Academy — Learn Web Design & Development That Actually Gets You Hired</title>
+<meta name="description" content="NovaEdge Academy — live cohorts, real projects and mentorship in Web Design, Development and Digital Marketing. Join the free masterclass." />
+
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            50:  '#f4f7fb', 100: '#e6edf7', 200: '#c8d8ee', 300: '#9db8dd',
+            400: '#6b91c6', 500: '#4a74ad', 600: '#395c8f', 700: '#304a73',
+            800: '#1b2c47', 900: '#0B1220', 950: '#060b14'
+          }
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        boxShadow: { soft: '0 10px 40px -12px rgba(11, 18, 32, 0.18)' }
+      }
+    }
+  }
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: #10b981; color: #fff; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  .animate-floaty { animation: floaty 6s ease-in-out infinite; }
+  @keyframes pulseRing { 0% { transform: scale(.9); opacity: .65 } 70% { transform: scale(1.35); opacity: 0 } 100% { transform: scale(1.35); opacity: 0 } }
+  .pulse-ring::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid #34d399; animation: pulseRing 2.2s cubic-bezier(.25,.8,.4,1) infinite; }
+  .faq-panel { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  #classroomSidebar { transition: transform .3s ease; }
+  .module-panel { display: none; }
+  .module-panel.open { display: block; }
+  .lesson-item.active { background: #ecfdf5; border-left: 3px solid #10b981; }
+  .lesson-item.active .lesson-title { color: #047857; }
+</style>
+</head>
+
+<body class="overflow-x-hidden bg-white font-sans text-slate-700 antialiased">
+
+<!-- ===== TW SAFELIST (dynamic gradient classes) ===== -->
+<div class="hidden" aria-hidden="true">
+  <span class="bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-500"></span>
+  <span class="bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600"></span>
+  <span class="bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600"></span>
+  <span class="bg-gradient-to-br from-orange-400 via-amber-500 to-rose-500"></span>
+  <span class="bg-gradient-to-br from-rose-500 via-pink-500 to-purple-600"></span>
+  <span class="bg-gradient-to-br from-navy-600 via-navy-700 to-navy-900"></span>
+</div>
+
+<!-- ============================================================
+     1. STICKY NAVBAR
+     ============================================================ -->
+<header id="navbar" class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-shadow duration-300">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-3">
+      <a href="#home" class="flex shrink-0 items-center gap-2.5">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-md shadow-emerald-500/25">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l16 14V5"/></svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="text-[17px] font-extrabold tracking-tight text-navy-900">NovaEdge<span class="text-emerald-500">.</span></span>
+          <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Academy</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <a href="#courses"      class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-navy-900">Courses</a>
+        <a href="#webinar"      class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-navy-900">Free Webinar</a>
+        <a href="#curriculum"   class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-navy-900">Curriculum</a>
+        <a href="#testimonials" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-navy-900">Testimonials</a>
+        <a href="#faq"          class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-navy-900">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#courses" class="hidden rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-600 active:translate-y-0 sm:inline-flex">Enroll Now</a>
+        <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-navy-900 transition hover:bg-slate-50 lg:hidden">
+          <svg id="iconMenu" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="iconClose" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white lg:hidden">
+    <nav class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6" aria-label="Mobile">
+      <a href="#courses"      class="mobile-link block rounded-xl px-4 py-3 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-100">Courses</a>
+      <a href="#webinar"      class="mobile-link block rounded-xl px-4 py-3 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-100">Free Webinar</a>
+      <a href="#curriculum"   class="mobile-link block rounded-xl px-4 py-3 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-100">Curriculum</a>
+      <a href="#testimonials" class="mobile-link block rounded-xl px-4 py-3 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-100">Testimonials</a>
+      <a href="#faq"          class="mobile-link block rounded-xl px-4 py-3 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-100">FAQ</a>
+      <a href="#courses" class="mobile-link mt-2 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-[15px] font-bold text-white shadow-lg shadow-emerald-500/25">Enroll Now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================
+     2. HERO
+     ============================================================ -->
+<section id="home" class="relative overflow-hidden bg-white">
+  <div class="pointer-events-none absolute -right-32 -top-40 h-[30rem] w-[30rem] rounded-full bg-emerald-200/40 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-48 -left-40 h-[28rem] w-[28rem] rounded-full bg-navy-200/50 blur-3xl"></div>
+  <div class="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="max-w-xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700">
+          <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
+          Live cohort starting soon · 12 seats left
+        </span>
+        <h1 class="mt-5 text-[2rem] font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl lg:text-[3.4rem]">
+          Learn Web Design &amp; Build a
+          <span class="relative whitespace-nowrap">
+            <span class="relative z-10 text-emerald-600">Portfolio</span>
+            <svg class="absolute -bottom-1 left-0 z-0 w-full" height="10" viewBox="0 0 200 10" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.5C40 2.5 90 1.5 198 5.5" stroke="#34d399" stroke-width="4" stroke-linecap="round"/></svg>
+          </span>
+          That Gets You Hired.
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+          Project-first courses taught by working designers and engineers. Ship real work, get code reviews, and finish with a portfolio recruiters actually reply to.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#courses" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-3.5 text-[15px] font-bold text-white shadow-xl shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-600 active:translate-y-0">
+            Browse Courses
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#webinar" class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy-900 bg-white px-7 py-3.5 text-[15px] font-bold text-navy-900 transition hover:-translate-y-0.5 hover:bg-navy-900 hover:text-white active:translate-y-0">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+            Join Free Webinar
+          </a>
+        </div>
+        <dl class="mt-10 grid grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur">
+          <div class="px-2 text-center sm:px-4"><dt class="sr-only">Students enrolled</dt><dd class="text-xl font-extrabold text-navy-900 sm:text-2xl">12,400+</dd><p class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Students</p></div>
+          <div class="px-2 text-center sm:px-4"><dt class="sr-only">Completion rate</dt><dd class="text-xl font-extrabold text-navy-900 sm:text-2xl">94%</dd><p class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Completion</p></div>
+          <div class="px-2 text-center sm:px-4"><dt class="sr-only">Average rating</dt><dd class="flex items-center justify-center gap-1 text-xl font-extrabold text-navy-900 sm:text-2xl">4.9 <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg></dd><p class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Rating</p></div>
+        </dl>
+      </div>
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="absolute inset-0 -rotate-3 rounded-[2rem] bg-gradient-to-br from-emerald-300/40 via-emerald-200/20 to-navy-300/30"></div>
+        <div class="relative rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-2xl shadow-navy-900/10 sm:p-6">
+          <div class="flex items-center gap-3">
+            <div class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-sm font-extrabold text-white">UX</div>
+            <div class="min-w-0"><p class="truncate text-sm font-bold text-navy-900">UI/UX Design Masterclass</p><p class="text-xs text-slate-500">Live cohort · Week 3 of 8</p></div>
+            <span class="ml-auto shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-600">Live</span>
+          </div>
+          <div class="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900">
+            <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-emerald-400/20 blur-xl"></div>
+            <div class="absolute inset-0 grid place-items-center">
+              <span class="relative grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur">
+                <span class="grid h-11 w-11 place-items-center rounded-full bg-emerald-500 text-white shadow-lg"><svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
+              </span>
+            </div>
+            <p class="absolute bottom-3 left-3 rounded-md bg-black/40 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur">Lesson 12 · Auto Layout Deep Dive</p>
+          </div>
+          <div class="mt-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500"><span>Course progress</span><span class="text-emerald-600">38%</span></div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[38%] rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600"></div></div>
+            <div class="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-100 text-emerald-600"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><p class="truncate text-xs font-semibold text-slate-600">Design Systems &amp; Component Libraries</p></div>
+            <div class="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-navy-100 text-navy-600"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span><p class="truncate text-xs font-semibold text-slate-600">Prototyping for Real User Testing</p></div>
+          </div>
+        </div>
+        <div class="animate-floaty absolute -bottom-5 -left-3 hidden rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl shadow-navy-900/10 sm:block">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg. salary hike</p>
+          <p class="text-lg font-extrabold text-emerald-600">+64%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. FEATURED LIVE WEBINAR
+     ============================================================ -->
+<section id="webinar" class="relative scroll-mt-20 overflow-hidden bg-navy-900 py-16 sm:py-20 lg:py-24">
+  <div class="pointer-events-none absolute -right-40 top-0 h-[32rem] w-[32rem] rounded-full bg-emerald-500/15 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-40 -left-40 h-[32rem] w-[32rem] rounded-full bg-navy-500/30 blur-3xl"></div>
+  <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Free Live Masterclass
+      </span>
+      <h2 class="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">Design Systems That Scale: From Figma to Production</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">90 minutes of live, no-fluff teaching — plus a live portfolio teardown and open Q&amp;A with our lead instructor.</p>
+    </div>
+
+    <div class="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-2xl backdrop-blur-sm">
+      <div class="grid gap-0 lg:grid-cols-5">
+        <div class="relative lg:col-span-3">
+          <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-navy-700 via-navy-800 to-navy-950">
+            <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-emerald-400/20 blur-2xl"></div>
+            <div class="absolute -bottom-12 left-6 h-36 w-36 rounded-full bg-navy-400/20 blur-2xl"></div>
+            <svg class="absolute inset-0 h-full w-full opacity-[0.08]" aria-hidden="true"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#ffffff" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+            <div class="absolute inset-0 grid place-items-center">
+              <button type="button" data-reserve class="group relative grid h-16 w-16 place-items-center rounded-full bg-white/15 backdrop-blur transition hover:scale-105 hover:bg-white/25 sm:h-20 sm:w-20" aria-label="Preview the masterclass and reserve a seat">
+                <span class="pulse-ring absolute inset-0 rounded-full"></span>
+                <span class="grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/40 sm:h-14 sm:w-14"><svg class="ml-1 h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
+              </button>
+            </div>
+            <div class="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-red-500/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span>Live</div>
+            <p class="absolute bottom-4 left-4 rounded-lg bg-black/40 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">2-min masterclass trailer</p>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Reserve your seat</p>
+            <p id="webinarDate" class="mt-2 text-lg font-extrabold text-white">—</p>
+            <p class="mt-1 text-sm text-slate-400">Live on Zoom · Recording available for 48 hours</p>
+            <div class="mt-5">
+              <p class="mb-2 text-[11px] font-bold uppercase tracking-widest text-slate-400">Starts in</p>
+              <div class="grid grid-cols-4 gap-2">
+                <div class="rounded-xl border border-white/10 bg-white/[0.06] py-2 text-center"><span id="cdDays" class="block text-lg font-extrabold text-white sm:text-xl">00</span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Days</span></div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.06] py-2 text-center"><span id="cdHours" class="block text-lg font-extrabold text-white sm:text-xl">00</span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Hrs</span></div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.06] py-2 text-center"><span id="cdMins" class="block text-lg font-extrabold text-white sm:text-xl">00</span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Min</span></div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.06] py-2 text-center"><span id="cdSecs" class="block text-lg font-extrabold text-emerald-400 sm:text-xl">00</span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Sec</span></div>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3">
+              <div class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-sm font-extrabold text-white">AR</div>
+              <div class="min-w-0"><p class="truncate text-sm font-bold text-white">Aarav Raman</p><p class="truncate text-xs text-slate-400">Lead Product Designer · ex-Figma, ex-Zomato</p></div>
+            </div>
+          </div>
+          <div>
+            <button type="button" data-reserve class="w-full rounded-xl bg-emerald-500 px-6 py-3.5 text-[15px] font-bold text-white shadow-xl shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-400 active:translate-y-0">Reserve Free Seat</button>
+            <p class="mt-2.5 text-center text-[11px] text-slate-400">No credit card. No spam. Ever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommended Courses Covered in This Webinar -->
+    <div class="mt-14">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Recommended Courses Covered in This Webinar</p>
+          <h3 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">Start with a free lesson from these courses.</h3>
+        </div>
+        <a href="#courses" class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400 transition hover:text-emerald-300">
+          View all courses
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div id="featuredGrid" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. COURSE CATALOG
+     ============================================================ -->
+<section id="courses" class="scroll-mt-20 bg-slate-50 py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-700">Course Catalog</span>
+      <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Pick the course that fits your goal</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">Every course is project-based, mentor-reviewed and lifetime-accessible. Search or filter to find your match.</p>
+    </div>
+    <div class="mx-auto mt-9 max-w-4xl">
+      <div class="relative">
+        <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input id="searchInput" type="search" placeholder="Search courses, topics or levels…" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm font-medium text-navy-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10" />
+      </div>
+      <div id="filterBar" class="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1"></div>
+      <p id="resultCount" class="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-400">3 courses</p>
+    </div>
+    <div id="courseGrid" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. WHY LEARN WITH US
+     ============================================================ -->
+<section id="curriculum" class="scroll-mt-20 bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-navy-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-navy-700">Why NovaEdge</span>
+      <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Outcomes, not just video lessons</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">We built the academy we wish we had — small cohorts, real briefs, and feedback from people who do the work every day.</p>
+    </div>
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-500/5">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-600 transition group-hover:bg-emerald-500 group-hover:text-white"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></span>
+        <h3 class="mt-4 text-base font-extrabold text-navy-900">Project-first curriculum</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Every module ends with a deliverable. You leave with 4–6 portfolio pieces, not just notes.</p>
+      </div>
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-500/5">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-600 transition group-hover:bg-emerald-500 group-hover:text-white"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13A4 4 0 0119 7a4 4 0 01-3 3.87"/></svg></span>
+        <h3 class="mt-4 text-base font-extrabold text-navy-900">Live mentor reviews</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Weekly 1:1 and group critiques from working designers and engineers — recorded for replay.</p>
+      </div>
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-500/5">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-600 transition group-hover:bg-emerald-500 group-hover:text-white"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg></span>
+        <h3 class="mt-4 text-base font-extrabold text-navy-900">Career &amp; interview prep</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Portfolio teardowns, résumé clinics and mock interviews with hiring-manager feedback.</p>
+      </div>
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-500/5">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-600 transition group-hover:bg-emerald-500 group-hover:text-white"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.2 12.6L7 22l5-3 5 3-1.2-9.4"/></svg></span>
+        <h3 class="mt-4 text-base font-extrabold text-navy-900">Lifetime access &amp; certificate</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Revisit every lesson forever, plus a verifiable completion certificate you can share on LinkedIn.</p>
+      </div>
+    </div>
+    <div class="mt-10 overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 p-6 sm:p-10">
+      <div class="grid items-center gap-6 sm:grid-cols-3">
+        <div class="text-center sm:text-left"><p class="text-3xl font-extrabold text-white sm:text-4xl">94%</p><p class="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-400">Course completion</p></div>
+        <div class="text-center sm:text-left"><p class="text-3xl font-extrabold text-white sm:text-4xl">3,100+</p><p class="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-400">Portfolio projects shipped</p></div>
+        <div class="text-center sm:text-left"><p class="text-3xl font-extrabold text-white sm:text-4xl">68%</p><p class="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-400">Hired within 6 months</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6a. TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials" class="scroll-mt-20 bg-slate-50 py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-700">Testimonials</span>
+      <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Students who shipped and levelled up</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">Real reviews from real cohorts — unedited.</p>
+    </div>
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-lg">
+        <div class="flex gap-0.5 text-amber-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg></div>
+        <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600">“I came in knowing zero Figma. Eight weeks later I had a three-case-study portfolio and two interview calls. The weekly critique sessions are worth the price alone.”</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-xs font-extrabold text-white">PS</span><div class="min-w-0"><p class="truncate text-sm font-bold text-navy-900">Priya Sharma</p><p class="truncate text-xs text-slate-500">UI/UX Masterclass · now at a fintech startup</p></div></figcaption>
+      </figure>
+      <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-lg">
+        <div class="flex gap-0.5 text-amber-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg></div>
+        <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600">“The full-stack bootcamp is intense in the best way. Code reviews were brutal and specific — exactly what I needed. I doubled my salary in seven months.”</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 text-xs font-extrabold text-white">RK</span><div class="min-w-0"><p class="truncate text-sm font-bold text-navy-900">Rahul Kadam</p><p class="truncate text-xs text-slate-500">Full-Stack Bootcamp · SDE-1</p></div></figcaption>
+      </figure>
+      <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-lg">
+        <div class="flex gap-0.5 text-amber-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg></div>
+        <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600">“I joined the free masterclass on a whim and enrolled the same night. The community alone keeps me accountable — I finally finished something.”</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-xs font-extrabold text-white">NM</span><div class="min-w-0"><p class="truncate text-sm font-bold text-navy-900">Neha Menon</p><p class="truncate text-xs text-slate-500">Digital Marketing Launchpad · Freelancer</p></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6b. FAQ
+     ============================================================ -->
+<section id="faq" class="scroll-mt-20 bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-5 lg:gap-16">
+      <div class="lg:col-span-2">
+        <span class="inline-flex items-center rounded-full bg-navy-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-navy-700">FAQ</span>
+        <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Questions, answered</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">Still unsure? Email us at <a href="mailto:hello@novaedge.academy" class="font-bold text-emerald-600 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-700">hello@novaedge.academy</a> and a real human replies within one business day.</p>
+        <button type="button" data-reserve class="mt-6 inline-flex items-center gap-2 rounded-xl bg-navy-900 px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-navy-800 active:translate-y-0"><svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>Join the free masterclass</button>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50 sm:px-6" aria-expanded="false"><span class="text-[15px] font-bold text-navy-900">Do I need prior experience to join?</span><span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-navy-700 transition-transform duration-300"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-panel"><p class="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">Not at all. Beginner courses start from absolute zero — we cover tool setup, fundamentals and your first project. Intermediate and advanced tracks assume basic familiarity, which is clearly marked with a level badge on every course card.</p></div></div>
+          <div><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50 sm:px-6" aria-expanded="false"><span class="text-[15px] font-bold text-navy-900">Is the free masterclass really free?</span><span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-navy-700 transition-transform duration-300"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-panel"><p class="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">Yes — 100% free, no credit card, no hidden upsell. You'll get the live session, the slide deck, a Figma resource pack, and a 48-hour replay link. We do share our paid courses at the end, and there's a limited-time discount for attendees.</p></div></div>
+          <div><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50 sm:px-6" aria-expanded="false"><span class="text-[15px] font-bold text-navy-900">How much time should I commit each week?</span><span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-navy-700 transition-transform duration-300"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-panel"><p class="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">Plan for 6–8 hours per week: roughly 2 hours of lessons, 3–4 hours of project work, and one 60–90 minute live critique. All live sessions are recorded, so a missed class never means a missed week.</p></div></div>
+          <div><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50 sm:px-6" aria-expanded="false"><span class="text-[15px] font-bold text-navy-900">What if I don't like the course?</span><span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-navy-700 transition-transform duration-300"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-panel"><p class="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">You're covered by our 14-day, no-questions-asked refund policy. Watch the first two modules, attend a live session, and if it isn't for you, email us for a full refund — no forms, no friction.</p></div></div>
+          <div><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50 sm:px-6" aria-expanded="false"><span class="text-[15px] font-bold text-navy-900">Will I get a certificate?</span><span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-navy-700 transition-transform duration-300"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-panel"><p class="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">Yes. Complete all modules and the final project to earn a verifiable NovaEdge certificate with a unique ID — shareable to LinkedIn in one click and verifiable by employers.</p></div></div>
+          <div><button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50 sm:px-6" aria-expanded="false"><span class="text-[15px] font-bold text-navy-900">Can I pay in instalments?</span><span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-navy-700 transition-transform duration-300"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-panel"><p class="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">Absolutely. Courses above ₹4,999 can be split into 3 interest-free instalments at checkout. EMI on major credit cards is also available — the checkout page will show exact amounts before you pay.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="relative overflow-hidden bg-gradient-to-br from-emerald-500 to-emerald-600 py-14 sm:py-16">
+  <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10"></div>
+  <div class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-black/10"></div>
+  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Your next portfolio piece starts this week.</h2>
+    <p class="mx-auto mt-3 max-w-xl text-sm text-emerald-50 sm:text-base">Join 12,400+ learners building work that gets replies.</p>
+    <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="#courses" class="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-[15px] font-bold text-emerald-700 shadow-lg transition hover:-translate-y-0.5 active:translate-y-0">Browse Courses</a>
+      <button type="button" data-reserve class="inline-flex items-center justify-center rounded-xl border-2 border-white/70 px-7 py-3.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0">Reserve Free Seat</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     7. FOOTER
+     ============================================================ -->
+<footer class="bg-navy-950 pt-14 text-slate-400">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href="#home" class="flex items-center gap-2.5">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l16 14V5"/></svg></span>
+          <span class="flex flex-col leading-none"><span class="text-[17px] font-extrabold tracking-tight text-white">NovaEdge<span class="text-emerald-400">.</span></span><span class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Academy</span></span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed">Project-first online courses in web design, development and growth — built with working practitioners.</p>
+        <div class="mt-5 flex gap-2">
+          <a href="#" aria-label="Twitter" class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-slate-300 transition hover:bg-emerald-500 hover:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.4l-5-6.6L5.8 22H2.7l7.2-8.3L1.8 2h6.5l4.6 6.1L18.9 2zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-slate-300 transition hover:bg-emerald-500 hover:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="LinkedIn" class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-slate-300 transition hover:bg-emerald-500 hover:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C21.4 8.75 23 10.7 23 14.1V21h-4v-6.1c0-1.5-.54-2.5-1.87-2.5-1.02 0-1.63.68-1.9 1.34-.1.24-.12.57-.12.9V21h-4V9z"/></svg></a>
+          <a href="#" aria-label="YouTube" class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-slate-300 transition hover:bg-emerald-500 hover:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.46-5.32a2.78 2.78 0 00-1.95-1.96C18.86 4.25 12 4.25 12 4.25s-6.86 0-8.59.47A2.78 2.78 0 001.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.32a2.78 2.78 0 001.95 1.96c1.73.47 8.59.47 8.59.47s6.86 0 8.59-.47a2.78 2.78 0 001.95-1.96C23 15.6 23 12 23 12zM9.75 15.5v-7L15.5 12l-5.75 3.5z"/></svg></a>
+        </div>
+      </div>
+      <div><h3 class="text-sm font-bold uppercase tracking-wider text-white">Explore</h3><ul class="mt-4 space-y-2.5 text-sm"><li><a href="#courses" class="transition hover:text-emerald-400">All Courses</a></li><li><a href="#webinar" class="transition hover:text-emerald-400">Free Masterclass</a></li><li><a href="#curriculum" class="transition hover:text-emerald-400">Why NovaEdge</a></li><li><a href="#testimonials" class="transition hover:text-emerald-400">Student Stories</a></li><li><a href="#faq" class="transition hover:text-emerald-400">FAQ</a></li></ul></div>
+      <div><h3 class="text-sm font-bold uppercase tracking-wider text-white">Company</h3><ul class="mt-4 space-y-2.5 text-sm"><li><a href="#" class="transition hover:text-emerald-400">About Us</a></li><li><a href="#" class="transition hover:text-emerald-400">Careers</a></li><li><a href="#" class="transition hover:text-emerald-400">Blog</a></li><li><a href="#" class="transition hover:text-emerald-400">Refund Policy</a></li><li><a href="#" class="transition hover:text-emerald-400">Terms &amp; Privacy</a></li></ul></div>
+      <div><h3 class="text-sm font-bold uppercase tracking-wider text-white">Contact</h3><ul class="mt-4 space-y-3 text-sm">
+        <li class="flex items-start gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg><a href="mailto:hello@novaedge.academy" class="break-all transition hover:text-emerald-400">hello@novaedge.academy</a></li>
+        <li class="flex items-start gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.6a16 16 0 006.3 6.3l1.2-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg><a href="tel:+919876543210" class="transition hover:text-emerald-400">+91 98765 43210</a></li>
+        <li class="flex items-start gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>3rd Floor, Design Hub,<br/>Bandra West, Mumbai 400050</span></li>
+      </ul></div>
+    </div>
+    <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs sm:flex-row">
+      <p>&copy; <span id="year">2025</span> NovaEdge Academy. All rights reserved.</p>
+      <p class="text-slate-500">Made with care in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     FULL-SCREEN CLASSROOM VIEWER
+     ============================================================ -->
+<div id="classroomModal" class="fixed inset-0 z-[90] hidden bg-white" role="dialog" aria-modal="true" aria-labelledby="classroomTitle">
+  <div class="flex h-full flex-col">
+
+    <!-- Top bar -->
+    <header class="flex items-center gap-3 border-b border-slate-200 bg-white px-3 py-2.5 sm:px-5">
+      <button id="classroomBack" type="button" aria-label="Close classroom" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-navy-900 transition hover:bg-slate-100">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </button>
+      <button id="classroomSidebarToggle" type="button" aria-label="Toggle curriculum" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-navy-900 transition hover:bg-slate-100 lg:hidden">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="min-w-0 flex-1">
+        <p id="classroomTitle" class="truncate text-sm font-extrabold text-navy-900">Course</p>
+        <p id="classroomProgressText" class="truncate text-[11px] font-semibold text-slate-500">0 of 0 lessons complete</p>
+      </div>
+      <div class="hidden items-center gap-3 sm:flex">
+        <div class="h-2 w-40 overflow-hidden rounded-full bg-slate-100">
+          <div id="classroomProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 transition-all duration-500"></div>
+        </div>
+        <span id="classroomProgressPct" class="text-xs font-extrabold text-emerald-600">0%</span>
+      </div>
+      <button type="button" id="classroomEnrollBtn" class="shrink-0 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-emerald-500/20 transition hover:bg-emerald-600">
+        Enroll
+      </button>
+    </header>
+
+    <!-- Body -->
+    <div class="relative flex flex-1 overflow-hidden">
+
+      <!-- Mobile sidebar backdrop -->
+      <div id="classroomSidebarBackdrop" class="fixed inset-0 z-[94] hidden bg-black/50 lg:hidden"></div>
+
+      <!-- Sidebar -->
+      <aside id="classroomSidebar" class="absolute inset-y-0 left-0 z-[95] w-80 max-w-[85vw] -translate-x-full overflow-y-auto border-r border-slate-200 bg-slate-50 lg:static lg:w-80 lg:max-w-none lg:translate-x-0">
+        <div class="border-b border-slate-200 bg-white p-4">
+          <div class="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+            <button data-classroom-tab="lessons" class="classroom-tab rounded-lg px-3 py-2 text-xs font-extrabold text-slate-600 transition">Lessons</button>
+            <button data-classroom-tab="quiz"    class="classroom-tab rounded-lg px-3 py-2 text-xs font-extrabold text-slate-600 transition">Quiz</button>
+          </div>
+        </div>
+        <div id="classroomSidebarModules"></div>
+      </aside>
+
+      <!-- Main content -->
+      <main id="classroomContent" class="flex-1 overflow-y-auto bg-white"></main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     WEBINAR MODAL
+     ============================================================ -->
+<div id="webinarModal" class="modal fixed inset-0 z-[100] hidden overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="webinarModalTitle">
+  <div class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm" data-close></div>
+  <div class="relative mx-auto my-6 w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl sm:my-10">
+    <div class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 p-6 pr-14 text-white">
+      <div class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-emerald-400/20 blur-2xl"></div>
+      <button type="button" data-close aria-label="Close" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Free Live Masterclass</p>
+      <h3 id="webinarModalTitle" class="mt-1.5 text-lg font-extrabold leading-snug">Design Systems That Scale</h3>
+      <p id="modalWebinarDate" class="mt-1.5 text-xs text-slate-300">—</p>
+    </div>
+    <form id="webinarForm" class="space-y-3.5 p-6" novalidate>
+      <div><label for="wname" class="mb-1.5 block text-xs font-bold text-navy-900">Full name</label><input id="wname" name="name" type="text" required placeholder="Priya Sharma" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" /></div>
+      <div><label for="wemail" class="mb-1.5 block text-xs font-bold text-navy-900">Email address</label><input id="wemail" name="email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" /></div>
+      <div><label for="wphone" class="mb-1.5 block text-xs font-bold text-navy-900">WhatsApp number <span class="font-medium text-slate-400">(optional)</span></label><input id="wphone" name="phone" type="tel" placeholder="+91 98765 43210" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" /></div>
+      <button type="submit" class="w-full rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-600 active:translate-y-0">Reserve My Free Seat</button>
+      <p class="text-center text-[11px] leading-relaxed text-slate-400">We'll email your Zoom link instantly. No spam, unsubscribe anytime.</p>
+    </form>
+    <div id="webinarSuccess" class="hidden p-6">
+      <div class="text-center">
+        <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h4 class="mt-4 text-lg font-extrabold text-navy-900">Seat reserved! 🎉</h4>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Check your inbox — your Zoom link and calendar invite are on the way.</p>
+      </div>
+      <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Start with a free lesson</p>
+        <p class="mt-1 text-xs text-slate-500">Courses covered in this masterclass:</p>
+        <div id="webinarSuccessCourses" class="mt-3 space-y-2"></div>
+      </div>
+      <button type="button" data-close class="mt-4 w-full rounded-xl bg-navy-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-800">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ENROLLMENT / CHECKOUT MODAL
+     ============================================================ -->
+<div id="checkoutModal" class="modal fixed inset-0 z-[100] hidden overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm" data-close></div>
+  <div class="relative mx-auto my-6 w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl sm:my-10">
+
+    <!-- Header -->
+    <div class="relative overflow-hidden bg-gradient-to-br from-emerald-500 to-emerald-700 p-6 pr-14 text-white">
+      <div class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/15 blur-2xl"></div>
+      <button type="button" data-close aria-label="Close" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-100">Enrollment</p>
+      <h3 id="checkoutTitle" class="mt-1.5 text-lg font-extrabold leading-snug">Course</h3>
+      <p id="checkoutPrice" class="mt-1.5 text-sm font-semibold text-emerald-50">—</p>
+    </div>
+
+    <div class="space-y-5 p-6">
+
+      <!-- What's included -->
+      <div>
+        <h4 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">What's included</h4>
+        <ul id="checkoutIncludes" class="mt-2 space-y-1.5"></ul>
+      </div>
+
+      <!-- Contact info -->
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label for="checkoutName" class="mb-1.5 block text-xs font-bold text-navy-900">Your name</label>
+          <input id="checkoutName" type="text" placeholder="Priya Sharma" autocomplete="name"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+        </div>
+        <div>
+          <label for="checkoutEmail" class="mb-1.5 block text-xs font-bold text-navy-900">Email</label>
+          <input id="checkoutEmail" type="email" placeholder="you@example.com" autocomplete="email"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+        </div>
+      </div>
+
+      <!-- Option 1 — Payment link -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Option 1 · Pay online</p>
+        <a id="checkoutPayLink" href="#" target="_blank" rel="noopener"
+          class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-600 active:translate-y-0">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span id="checkoutPayLabel">Pay Securely</span>
+        </a>
+        <p class="mt-2 text-center text-[11px] text-slate-400">Card · UPI · Netbanking · Wallets</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="h-px flex-1 bg-slate-200"></div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">or</span>
+        <div class="h-px flex-1 bg-slate-200"></div>
+      </div>
+
+      <!-- Option 2 — UPI QR -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Option 2 · Scan &amp; Pay via UPI</p>
+        <div id="checkoutQR" class="mx-auto mt-3 grid h-40 w-40 place-items-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-3 text-center"></div>
+        <p id="checkoutUPI" class="mt-2 text-xs font-semibold text-slate-600">UPI ID: <span class="font-extrabold text-navy-900">—</span></p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="h-px flex-1 bg-slate-200"></div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">or</span>
+        <div class="h-px flex-1 bg-slate-200"></div>
+      </div>
+
+      <!-- Option 3 — WhatsApp screenshot -->
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Option 3 · Already paid?</p>
+        <p class="mt-1 text-xs text-emerald-800">Send your payment screenshot on WhatsApp and we'll unlock your access within a few minutes.</p>
+        <a id="checkoutWhatsApp" href="#" target="_blank" rel="noopener"
+          class="pointer-events-none mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white opacity-60 shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:brightness-95 active:translate-y-0">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5 0 1.5 1.1 2.9 1.2 3.1.2.2 2.1 3.2 5.1 4.4 3 .1 3-.7 3.5-.8.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15.2 4 13.6 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8.2-8 8.2z"/></svg>
+          Send Screenshot on WhatsApp
+        </a>
+        <p class="mt-2 text-center text-[11px] text-emerald-800">Fill name + email above to activate this button.</p>
+      </div>
+
+      <!-- Access code unlock -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Already enrolled?</p>
+        <p class="mt-1 text-xs text-slate-600">Enter your access code to unlock every lesson instantly.</p>
+        <div class="mt-2 flex gap-2">
+          <input id="checkoutCode" type="text" placeholder="Enter access code" autocomplete="off"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold uppercase tracking-wider text-navy-900 outline-none transition placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+          <button type="button" id="checkoutUnlockBtn"
+            class="shrink-0 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800">Unlock</button>
+        </div>
+        <p id="checkoutCodeMsg" class="mt-2 hidden text-xs font-semibold"></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     LOAD COURSE DATA BEFORE MAIN SCRIPT
+     ============================================================ -->
+<script src="courses-data.js"></script>
+
+<!-- ============================================================
+     MAIN SCRIPT
+     ============================================================ -->
+<script>
+/* ================================================================
+   0. SAFE GUARD — coursesData must be loaded
+   ================================================================ */
+if (typeof coursesData === 'undefined' || !Array.isArray(coursesData)) {
+  console.error('[NovaEdge] coursesData is not loaded. Make sure courses-data.js is loaded before this script.');
+}
+
+/* ================================================================
+   PAYMENT & ACCESS CONFIG
+   ================================================================ */
+const PAYMENT_CONFIG = {
+  whatsappNumber:   '919876543210',                          // ← your WhatsApp number (country code, no +)
+  paymentLinkUrl:   'https://rzp.io/l/YOUR_LINK',            // ← Razorpay / Stripe / Gumroad checkout URL
+  paymentLinkLabel: 'Pay Now on Razorpay',                   // ← button label
+  qrCodeImageUrl:   '',                                      // ← paste your UPI QR image URL, or leave '' for a placeholder box
+  upiId:            'novaedge@upi',                          // ← your UPI ID
+};
+
+const ACCESS_CODES = {
+  'web-design-fundamentals': 'DESIGN-2026',
+  'modern-js-react':         'REACT-2026',
+  'fullstack-architecture':  'SYSTEM-2026',
+};
+
+/* ================================================================
+   1. HELPERS
+   ================================================================ */
+const money = (n) => '₹' + n.toLocaleString('en-IN');
+
+const STAR  = `<svg viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 text-amber-400"><path d="M12 2l2.9 6.26 6.85.63-5.17 4.55 1.52 6.72L12 16.9 5.9 20.16l1.52-6.72L2.25 8.9l6.85-.63L12 2z"/></svg>`;
+const CLOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+const PLAY  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>`;
+const LOCK  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`;
+const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="M20 6L9 17l-5-5"/></svg>`;
+const CHEV  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M9 18l6-6-6-6"/></svg>`;
+
+const ICONS = {
+  design: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88"/></svg>`,
+  code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>`,
+  marketing: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/></svg>`,
+  career: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M20.25 14.15v4.073a2.25 2.25 0 01-1.606 2.163 18.03 18.03 0 01-9.288 0 2.25 2.25 0 01-1.606-2.163V14.15m13.5 0a2.25 2.25 0 00-1.606-2.163 18.03 18.03 0 00-9.288 0A2.25 2.25 0 003 14.15m13.5 0v-.98a2.25 2.25 0 00-2.25-2.25h-6a2.25 2.25 0 00-2.25 2.25v.98"/></svg>`
+};
+
+const state = { q: '', cat: 'All' };
+
+/* ================================================================
+   2. FLATTEN LESSONS
+   ================================================================ */
+function flattenLessons(course) {
+  const flat = [];
+  course.modules.forEach((m, mIdx) => {
+    m.lessons.forEach((l, lIdx) => {
+      flat.push({ ...l, moduleIdx: mIdx, lessonIdx: lIdx, moduleTitle: m.title, flatIdx: flat.length });
+    });
+  });
+  return flat;
+}
+
+/* ================================================================
+   3. PROGRESS (localStorage)
+   ================================================================ */
+function progressKey(courseId) { return `novaedge_progress_${courseId}`; }
+function getProgress(courseId) {
+  try { return JSON.parse(localStorage.getItem(progressKey(courseId))) || []; }
+  catch { return []; }
+}
+function saveProgress(courseId, arr) {
+  try { localStorage.setItem(progressKey(courseId), JSON.stringify(arr)); } catch {}
+}
+function isLessonComplete(courseId, flatIdx) {
+  return getProgress(courseId).includes(flatIdx);
+}
+function toggleLessonComplete(courseId, flatIdx) {
+  const p = getProgress(courseId);
+  const i = p.indexOf(flatIdx);
+  if (i >= 0) p.splice(i, 1); else p.push(flatIdx);
+  saveProgress(courseId, p);
+  return i < 0;
+}
+
+/* ================================================================
+   COURSE UNLOCK (Access Code)
+   ================================================================ */
+function unlockKey(courseId) { return `novaedge_unlocked_${courseId}`; }
+
+function isCourseUnlocked(courseId) {
+  try { return localStorage.getItem(unlockKey(courseId)) === 'true'; }
+  catch { return false; }
+}
+
+function setCourseUnlocked(courseId, val) {
+  try {
+    if (val) localStorage.setItem(unlockKey(courseId), 'true');
+    else localStorage.removeItem(unlockKey(courseId));
+  } catch {}
+}
+
+function tryUnlockWithCode(courseId, code) {
+  const expected = ACCESS_CODES[courseId];
+  if (!expected) return false;
+  if (String(code).trim().toUpperCase() === String(expected).toUpperCase()) {
+    setCourseUnlocked(courseId, true);
+    return true;
+  }
+  return false;
+}
+
+function performUnlock(courseId, code, inputEl, msgEl) {
+  const ok = tryUnlockWithCode(courseId, code);
+
+  if (msgEl) {
+    msgEl.textContent = ok
+      ? '✓ Unlocked! All lessons are now accessible.'
+      : 'Invalid code. Please check and try again.';
+    msgEl.classList.remove('hidden');
+    msgEl.className = msgEl.className.replace(/text-(emerald|rose)-\d+/g, '');
+    msgEl.classList.add(ok ? 'text-emerald-600' : 'text-rose-600');
+  }
+
+  if (inputEl) {
+    inputEl.classList.add(ok ? 'border-emerald-500' : 'border-rose-400');
+    if (!ok) setTimeout(() => inputEl.classList.remove('border-rose-400'), 1200);
+  }
+
+  if (ok) {
+    if (classroom.courseId === courseId &&
+        !document.getElementById('classroomModal').classList.contains('hidden')) {
+      renderClassroom();
+    }
+  }
+  return ok;
+}
+
+/* ================================================================
+   WHATSAPP LINK BUILDER
+   ================================================================ */
+function buildWhatsAppLink(course, name, email) {
+  const lines = [
+    'Hi NovaEdge Academy 👋',
+    '',
+    'I just paid for the course and would like my access unlocked.',
+    '',
+    `Course: ${course.title}`,
+    `Amount: ${money(course.price)}`,
+    name  ? `Name: ${name}`     : '',
+    email ? `Email: ${email}`   : '',
+    '',
+    "I'm attaching my payment screenshot below."
+  ].filter(line => line !== '');
+  return `https://wa.me/${PAYMENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+/* ================================================================
+   4. COURSE CARD
+   ================================================================ */
+function cardHTML(c) {
+  const off = Math.round((1 - c.price / c.oldPrice) * 100);
+  return `
+  <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl">
+    <div class="relative h-40 overflow-hidden bg-gradient-to-br ${c.gradient}">
+      <div class="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/20"></div>
+      <div class="pointer-events-none absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-black/10"></div>
+      <div class="pointer-events-none absolute right-10 top-14 h-16 w-16 rounded-full bg-white/10"></div>
+      <div class="relative flex h-full flex-col justify-between p-4">
+        <div class="flex items-start justify-between gap-2">
+          <span class="inline-flex items-center rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/30 backdrop-blur-sm">${c.level}</span>
+          ${c.badge ? `<span class="inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-navy-900 shadow-sm">${c.badge}</span>` : ''}
+        </div>
+        <div class="flex items-end justify-between gap-2">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur-sm">${ICONS[c.icon] || ICONS.code}</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-white/85">${c.category}</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-1 flex-col p-5">
+      <h3 class="text-[15px] font-extrabold leading-snug text-navy-900">${c.title}</h3>
+      <p class="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-slate-500">${c.tagline}</p>
+      <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold text-slate-500">
+        <span class="inline-flex items-center gap-1">${CLOCK}${c.duration}</span>
+        <span class="inline-flex items-center gap-1">${PLAY}${c.totalLessons} lessons</span>
+        <span class="inline-flex items-center gap-1">${STAR}${c.rating} <span class="font-medium text-slate-400">(${c.reviews})</span></span>
+      </div>
+      <div class="mt-4 flex flex-wrap items-end gap-2 border-t border-slate-100 pt-4">
+        <span class="text-xl font-extrabold tracking-tight text-navy-900">${money(c.price)}</span>
+        <span class="text-xs font-semibold text-slate-400 line-through">${money(c.oldPrice)}</span>
+        <span class="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-600">${off}% OFF</span>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <button type="button" data-free-lesson="${c.id}" class="rounded-xl border-2 border-emerald-200 bg-emerald-50 px-2 py-2.5 text-[12px] font-bold text-emerald-700 transition hover:border-emerald-500 hover:bg-emerald-500 hover:text-white">
+          Start Free Lesson
+        </button>
+        <button type="button" data-enroll="${c.id}" class="rounded-xl bg-emerald-500 px-2 py-2.5 text-[12px] font-bold text-white shadow-md shadow-emerald-500/20 transition hover:bg-emerald-600">
+          Enroll Now
+        </button>
+      </div>
+      <button type="button" data-classroom="${c.id}" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-2 py-2 text-[11px] font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-navy-900">
+        View Full Curriculum →
+      </button>
+    </div>
+  </article>`;
+}
+
+/* ================================================================
+   5. WEBINAR RECOMMENDED CARD
+   ================================================================ */
+function webinarCardHTML(c, theme = 'dark') {
+  const dark = theme === 'dark';
+  const wrap = dark ? 'border-white/10 bg-white/[0.05]' : 'border-slate-200 bg-white';
+  const title = dark ? 'text-white' : 'text-navy-900';
+  const meta  = dark ? 'text-slate-400' : 'text-slate-500';
+  const btn   = dark ? 'bg-emerald-500 text-white hover:bg-emerald-400' : 'bg-emerald-500 text-white hover:bg-emerald-600';
+
+  return `
+  <div class="rounded-2xl border ${wrap} p-4">
+    <div class="flex items-center gap-3">
+      <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${c.gradient} text-white text-xs font-extrabold">${c.level[0]}</span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-bold ${title}">${c.title}</p>
+        <p class="truncate text-xs ${meta}">${c.level} · ${c.totalLessons} lessons · ${c.duration}</p>
+      </div>
+    </div>
+    <button type="button" data-free-lesson="${c.id}" class="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl ${btn} px-4 py-2.5 text-xs font-bold transition">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+      Start Free Lesson
+    </button>
+  </div>`;
+}
+
+/* ================================================================
+   6. RENDER: FILTERS / GRID / WEBINAR
+   ================================================================ */
+function renderFilters() {
+  const cats = ['All', ...new Set(coursesData.map(c => c.category))];
+  document.getElementById('filterBar').innerHTML = cats.map(cat => {
+    const active = cat === state.cat;
+    return `<button type="button" data-cat="${cat}"
+      class="filter-btn shrink-0 rounded-full border px-4 py-2 text-[13px] font-bold transition
+      ${active
+        ? 'border-navy-900 bg-navy-900 text-white'
+        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100'}">
+      ${cat}
+    </button>`;
+  }).join('');
+}
+
+function renderCourses() {
+  const grid = document.getElementById('courseGrid');
+  if (!grid) return;
+  const q = state.q.trim().toLowerCase();
+  const list = coursesData.filter(c => {
+    const matchCat = state.cat === 'All' || c.category === state.cat;
+    const hay = `${c.title} ${c.category} ${c.tagline} ${c.level}`.toLowerCase();
+    return matchCat && (!q || hay.includes(q));
+  });
+  document.getElementById('resultCount').textContent =
+    `${list.length} course${list.length === 1 ? '' : 's'} found`;
+  grid.innerHTML = list.length
+    ? list.map(cardHTML).join('')
+    : `<div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+         <div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-400">
+           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+         </div>
+         <p class="mt-4 text-sm font-bold text-navy-900">No courses match your search</p>
+         <p class="mt-1 text-sm text-slate-500">Try a different keyword or reset the filters.</p>
+         <button type="button" id="resetFilters" class="mt-5 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800">Reset filters</button>
+       </div>`;
+}
+
+function renderWebinarRecommended() {
+  const wrap = document.getElementById('featuredGrid');
+  if (!wrap) return;
+  wrap.innerHTML = coursesData.slice(0, 3).map(c => webinarCardHTML(c, 'dark')).join('');
+}
+
+function renderWebinarSuccessRecommended() {
+  const wrap = document.getElementById('webinarSuccessCourses');
+  if (!wrap) return;
+  wrap.innerHTML = coursesData.slice(0, 3).map(c => webinarCardHTML(c, 'light')).join('');
+}
+
+/* ================================================================
+   7. CLASSROOM STATE
+   ================================================================ */
+const classroom = {
+  courseId: null,
+  currentLessonIdx: 0,
+  tab: 'lessons',
+  quizAnswers: {},
+  quizSubmitted: false
+};
+
+function openClassroom(courseId, flatIdx) {
+  const course = coursesData.find(c => c.id === courseId);
+  if (!course) return;
+
+  classroom.courseId = courseId;
+  classroom.tab = 'lessons';
+  classroom.quizAnswers = {};
+  classroom.quizSubmitted = false;
+
+  const flat = flattenLessons(course);
+  let target = (typeof flatIdx === 'number') ? flatIdx : null;
+
+  if (target == null) {
+    const freeIdx = flat.findIndex(l => l.isFreePreview);
+    target = freeIdx >= 0 ? freeIdx : 0;
+  }
+  if (!flat[target] || (!flat[target].isFreePreview && !isCourseUnlocked(courseId))) {
+    const freeIdx = flat.findIndex(l => l.isFreePreview);
+    if (freeIdx >= 0) target = freeIdx;
+  }
+  classroom.currentLessonIdx = target;
+
+  document.getElementById('classroomModal').classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  closeSidebarDrawer();
+  renderClassroom();
+}
+
+function closeClassroom() {
+  document.getElementById('classroomModal').classList.add('hidden');
+  if (!document.querySelector('.modal:not(.hidden)')) {
+    document.body.classList.remove('overflow-hidden');
+  }
+}
+
+function renderClassroom() {
+  const course = coursesData.find(c => c.id === classroom.courseId);
+  if (!course) return;
+  const flat = flattenLessons(course);
+  const completed = getProgress(course.id);
+  const pct = flat.length ? Math.round((completed.length / flat.length) * 100) : 0;
+
+  document.getElementById('classroomTitle').textContent = course.title;
+  document.getElementById('classroomProgressText').textContent =
+    `${completed.length} of ${flat.length} lessons complete`;
+  document.getElementById('classroomProgressBar').style.width = pct + '%';
+  document.getElementById('classroomProgressPct').textContent = pct + '%';
+
+  document.querySelectorAll('.classroom-tab').forEach(t => {
+    const active = t.dataset.classroomTab === classroom.tab;
+    t.classList.toggle('bg-white', active);
+    t.classList.toggle('text-navy-900', active);
+    t.classList.toggle('shadow-sm', active);
+    t.classList.toggle('text-slate-600', !active);
+  });
+
+  document.getElementById('classroomEnrollBtn').onclick = () => openEnroll(course.id);
+
+  renderSidebar(course, flat, completed);
+
+  if (classroom.tab === 'quiz') renderQuiz(course);
+  else renderLesson(course, flat, classroom.currentLessonIdx);
+}
+
+function renderSidebar(course, flat, completed) {
+  const wrap = document.getElementById('classroomSidebarModules');
+  const lookup = {};
+  flat.forEach((l, i) => { lookup[`${l.moduleIdx}-${l.lessonIdx}`] = i; });
+
+  const unlocked = isCourseUnlocked(course.id);
+
+  const unlockBanner = unlocked ? '' : `
+    <div class="border-b border-slate-200 bg-white p-3">
+      <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Already enrolled?</p>
+      <div class="mt-1.5 flex gap-1.5">
+        <input id="sidebarUnlockCode" type="text" placeholder="Enter access code" autocomplete="off"
+          class="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-navy-900 outline-none transition placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white" />
+        <button type="button" data-unlock="${course.id}" data-unlock-input="sidebarUnlockCode" data-unlock-msg="sidebarUnlockMsg"
+          class="shrink-0 rounded-lg bg-navy-900 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-navy-800">Unlock</button>
+      </div>
+      <p id="sidebarUnlockMsg" class="mt-1.5 hidden text-[11px] font-semibold"></p>
+    </div>`;
+
+  wrap.innerHTML = unlockBanner + course.modules.map((mod, mIdx) => {
+    const moduleFlatIdxs = mod.lessons.map((_, lIdx) => lookup[`${mIdx}-${lIdx}`]);
+    const allDone = moduleFlatIdxs.every(i => completed.includes(i));
+    return `
+    <div class="border-b border-slate-200">
+      <button type="button" class="module-toggle flex w-full items-start gap-2 px-4 py-3 text-left transition hover:bg-slate-100" data-module="${mIdx}" aria-expanded="true">
+        <span class="chev mt-0.5 shrink-0 text-slate-400 transition-transform">${CHEV}</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[12px] font-extrabold leading-snug text-navy-900">${mod.title}</span>
+          <span class="block text-[10px] font-semibold text-slate-500">${mod.lessons.length} lessons${allDone ? ' · Complete' : ''}</span>
+        </span>
+        ${allDone ? `<span class="mt-0.5 shrink-0 text-emerald-600">${CHECK}</span>` : ''}
+      </button>
+      <div class="module-panel open" data-module-panel="${mIdx}">
+        ${mod.lessons.map((l, lIdx) => {
+          const fIdx = lookup[`${mIdx}-${lIdx}`];
+          const isDone = completed.includes(fIdx);
+          const isCurrent = classroom.currentLessonIdx === fIdx && classroom.tab === 'lessons';
+          const isLocked = !l.isFreePreview && !unlocked;
+          return `
+          <button type="button" class="lesson-item flex w-full items-start gap-2 px-3 py-2.5 pl-9 text-left transition hover:bg-slate-100 ${isCurrent ? 'active' : ''}" data-lesson="${fIdx}">
+            <span class="mt-0.5 shrink-0 ${isDone ? 'text-emerald-600' : isLocked ? 'text-slate-400' : 'text-emerald-500'}">
+              ${isDone ? CHECK : isLocked ? LOCK : PLAY}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="lesson-title block text-[12px] font-semibold leading-snug ${isCurrent ? '' : 'text-navy-900'}">${l.title}</span>
+              <span class="block text-[10px] font-medium text-slate-500">${l.duration}${l.isFreePreview ? ' · Free preview' : ''}</span>
+            </span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderLesson(course, flat, flatIdx) {
+  const lesson = flat[flatIdx];
+  const content = document.getElementById('classroomContent');
+  if (!lesson) { content.innerHTML = ''; return; }
+
+  const isLocked = !lesson.isFreePreview && !isCourseUnlocked(course.id);
+  const isDone = isLessonComplete(course.id, flatIdx);
+
+  if (isLocked) {
+    content.innerHTML = `
+      <div class="mx-auto max-w-3xl p-6 sm:p-10">
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
+          <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-amber-100 text-amber-600">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <h2 class="mt-4 text-lg font-extrabold text-navy-900">This lesson is locked</h2>
+          <p class="mt-2 text-sm text-slate-600">“${lesson.title}” is part of the paid course. Enroll to unlock every lesson, live critiques and lifetime access.</p>
+          <button type="button" data-enroll="${course.id}" class="mt-5 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600">
+            Enroll Now · ${money(course.price)}
+          </button>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5">
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Already enrolled?</p>
+          <p class="mt-1 text-xs text-slate-600">Enter your access code to unlock every lesson instantly.</p>
+          <div class="mt-2 flex gap-2">
+            <input id="lessonUnlockCode" type="text" placeholder="Enter access code" autocomplete="off"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold uppercase tracking-wider text-navy-900 outline-none transition placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+            <button type="button" data-unlock="${course.id}" data-unlock-input="lessonUnlockCode" data-unlock-msg="lessonUnlockMsg"
+              class="shrink-0 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800">Unlock</button>
+          </div>
+          <p id="lessonUnlockMsg" class="mt-2 hidden text-xs font-semibold"></p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const videoBlock = lesson.videoEmbedUrl
+    ? `<div class="mt-6 aspect-video w-full overflow-hidden rounded-2xl bg-black">
+         <iframe src="${lesson.videoEmbedUrl}" title="${lesson.title}" class="h-full w-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+       </div>`
+    : `<div class="mt-6 aspect-video w-full rounded-2xl bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900 flex flex-col items-center justify-center text-center p-6">
+         <svg class="h-10 w-10 text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+         <p class="mt-2 text-sm font-semibold text-white/70">Video slot — paste your YouTube/Vimeo URL into <code class="rounded bg-white/10 px-1.5 py-0.5 text-[11px]">videoEmbedUrl</code></p>
+       </div>`;
+
+  content.innerHTML = `
+    <article class="mx-auto max-w-3xl p-6 sm:p-10">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider">
+        <span class="text-emerald-600">${lesson.moduleTitle}</span>
+        ${lesson.isFreePreview ? `<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-700">Free Preview</span>` : ''}
+        ${isDone ? `<span class="rounded-full bg-emerald-500 px-2 py-0.5 text-white">Completed</span>` : ''}
+      </div>
+      <h1 class="mt-2 text-2xl font-extrabold leading-tight text-navy-900 sm:text-3xl">${lesson.title}</h1>
+      <p class="mt-1 text-sm font-semibold text-slate-500">${lesson.duration}</p>
+
+      ${videoBlock}
+
+      <div class="mt-8 space-y-4">
+        ${lesson.content.split('\n\n').map(p => `<p class="leading-relaxed text-slate-700">${p.replace(/\n/g, '<br>')}</p>`).join('')}
+      </div>
+
+      <div class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+        <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Key Takeaways</h3>
+        <ul class="mt-3 space-y-2">
+          ${lesson.takeaways.map(t => `<li class="flex items-start gap-2 text-sm leading-relaxed text-emerald-900"><span class="mt-0.5 shrink-0 text-emerald-600">${CHECK}</span><span>${t}</span></li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-navy-200 bg-navy-50 p-5">
+        <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-navy-700">Your Action Exercise</h3>
+        <p class="mt-2 text-sm leading-relaxed text-navy-900">${lesson.exercise}</p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6">
+        <button type="button" data-complete="${flatIdx}" class="inline-flex items-center gap-2 rounded-xl ${isDone ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-600'} px-6 py-3 text-sm font-bold transition">
+          ${isDone ? CHECK : ''} ${isDone ? 'Completed — click to undo' : 'Mark Lesson Complete'}
+        </button>
+        ${flatIdx < flat.length - 1 ? `<button type="button" data-next-lesson="${flatIdx + 1}" class="inline-flex items-center gap-1.5 rounded-xl border-2 border-navy-900 px-6 py-3 text-sm font-bold text-navy-900 transition hover:bg-navy-900 hover:text-white">Next Lesson ${CHEV}</button>` : ''}
+        <button type="button" data-enroll="${course.id}" class="ml-auto rounded-xl bg-navy-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-800">Enroll in Full Course</button>
+      </div>
+    </article>`;
+}
+
+function renderQuiz(course) {
+  const content = document.getElementById('classroomContent');
+  const quiz = course.quiz || [];
+  if (!quiz.length) {
+    content.innerHTML = `<div class="p-10 text-center text-sm text-slate-500">No quiz available for this course yet.</div>`;
+    return;
+  }
+  const submitted = classroom.quizSubmitted;
+  const score = submitted
+    ? quiz.reduce((s, q, i) => s + (classroom.quizAnswers[i] === q.correctIndex ? 1 : 0), 0)
+    : 0;
+
+  content.innerHTML = `
+    <div class="mx-auto max-w-3xl p-6 sm:p-10">
+      <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Knowledge Check</p>
+      <h1 class="mt-2 text-2xl font-extrabold text-navy-900 sm:text-3xl">Course Quiz</h1>
+      <p class="mt-1 text-sm text-slate-500">${quiz.length} questions · Answers revealed after you submit.</p>
+
+      ${submitted ? `
+        <div class="mt-6 rounded-2xl border ${score === quiz.length ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'} p-6 text-center">
+          <p class="text-4xl font-extrabold ${score === quiz.length ? 'text-emerald-600' : 'text-amber-600'}">${score}<span class="text-2xl">/${quiz.length}</span></p>
+          <p class="mt-1 text-sm font-semibold ${score === quiz.length ? 'text-emerald-700' : 'text-amber-700'}">
+            ${score === quiz.length ? 'Perfect score! 🎉' : 'Keep practising — review the lessons and try again.'}
+          </p>
+        </div>
+      ` : ''}
+
+      <div class="mt-6 space-y-4">
+        ${quiz.map((q, qIdx) => {
+          const chosen = classroom.quizAnswers[qIdx];
+          return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-sm font-bold text-navy-900">${qIdx + 1}. ${q.question}</p>
+            <div class="mt-3 space-y-2">
+              ${q.options.map((opt, oIdx) => {
+                const isChosen = chosen === oIdx;
+                const isCorrect = oIdx === q.correctIndex;
+                let cls = 'border-slate-200 bg-white hover:border-slate-300';
+                if (submitted) {
+                  if (isCorrect) cls = 'border-emerald-500 bg-emerald-50';
+                  else if (isChosen) cls = 'border-rose-400 bg-rose-50';
+                  else cls = 'border-slate-200 bg-white opacity-60';
+                } else if (isChosen) {
+                  cls = 'border-emerald-500 bg-emerald-50';
+                }
+                return `
+                <button type="button" data-quiz-answer="${qIdx}:${oIdx}" ${submitted ? 'disabled' : ''} class="flex w-full items-center gap-3 rounded-xl border ${cls} px-4 py-2.5 text-left text-sm font-medium text-slate-700 transition">
+                  <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${isChosen && !submitted ? 'border-emerald-500 bg-emerald-500 text-white' : isChosen && submitted ? (isCorrect ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-rose-400 bg-rose-400 text-white') : 'border-slate-300 text-slate-500'} text-[11px] font-extrabold">
+                    ${String.fromCharCode(65 + oIdx)}
+                  </span>
+                  <span class="flex-1">${opt}</span>
+                  ${submitted && isCorrect ? `<span class="text-emerald-600">${CHECK}</span>` : ''}
+                  ${submitted && isChosen && !isCorrect ? `<span class="text-rose-500">✕</span>` : ''}
+                </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      ${!submitted ? `
+        <button type="button" id="submitQuizBtn" class="mt-6 w-full rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600 disabled:opacity-50">
+          Submit Quiz
+        </button>
+      ` : `
+        <button type="button" id="resetQuizBtn" class="mt-6 w-full rounded-xl border-2 border-slate-300 px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
+          Retake Quiz
+        </button>
+      `}
+    </div>`;
+}
+
+/* ================================================================
+   8. MODAL HELPERS
+   ================================================================ */
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+}
+function closeModal(m) {
+  if (typeof m === 'string') m = document.getElementById(m);
+  if (!m) return;
+  m.classList.add('hidden');
+  if (!document.querySelector('.modal:not(.hidden)') &&
+      document.getElementById('classroomModal')?.classList.contains('hidden')) {
+    document.body.classList.remove('overflow-hidden');
+  }
+}
+
+function openEnroll(id) {
+  const c = coursesData.find(x => x.id === id);
+  if (!c) return;
+
+  document.getElementById('checkoutTitle').textContent = c.title;
+  document.getElementById('checkoutPrice').innerHTML =
+    `${money(c.price)} <span class="font-medium text-emerald-100/80 line-through">${money(c.oldPrice)}</span>
+     <span class="ml-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-extrabold">${Math.round((1 - c.price / c.oldPrice) * 100)}% OFF</span>`;
+
+  document.getElementById('checkoutIncludes').innerHTML = [
+    `${c.totalLessons} lessons across ${c.modules.length} modules`,
+    'Lifetime access + free content updates',
+    'Live mentor reviews and critiques',
+    'Verifiable completion certificate',
+    '14-day money-back guarantee'
+  ].map(t => `<li class="flex items-start gap-2 text-sm text-slate-700">
+      <span class="mt-0.5 shrink-0 text-emerald-600">${CHECK}</span><span>${t}</span>
+    </li>`).join('');
+
+  const payLink = document.getElementById('checkoutPayLink');
+  payLink.href = PAYMENT_CONFIG.paymentLinkUrl || '#';
+  document.getElementById('checkoutPayLabel').textContent = PAYMENT_CONFIG.paymentLinkLabel;
+
+  const qrBox = document.getElementById('checkoutQR');
+  if (PAYMENT_CONFIG.qrCodeImageUrl) {
+    qrBox.className = 'mx-auto mt-3 h-40 w-40 overflow-hidden rounded-xl border border-slate-200 bg-white';
+    qrBox.innerHTML = `<img src="${PAYMENT_CONFIG.qrCodeImageUrl}" alt="UPI QR code" class="h-full w-full object-contain" />`;
+  } else {
+    qrBox.className = 'mx-auto mt-3 grid h-40 w-40 place-items-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-3 text-center';
+    qrBox.innerHTML = `<div class="text-[11px] font-semibold leading-tight text-slate-400">UPI QR code slot<br/><span class="text-[10px] font-medium">(add your image URL)</span></div>`;
+  }
+  document.getElementById('checkoutUPI').innerHTML =
+    `UPI ID: <span class="font-extrabold text-navy-900">${PAYMENT_CONFIG.upiId || '—'}</span>`;
+
+  document.getElementById('checkoutName').value  = '';
+  document.getElementById('checkoutEmail').value = '';
+  document.getElementById('checkoutCode').value  = '';
+  const codeMsg = document.getElementById('checkoutCodeMsg');
+  codeMsg.classList.add('hidden');
+  codeMsg.textContent = '';
+  const codeInput = document.getElementById('checkoutCode');
+  codeInput.classList.remove('border-emerald-500', 'border-rose-400');
+
+  const wa = document.getElementById('checkoutWhatsApp');
+  wa.href = buildWhatsAppLink(c, '', '');
+  wa.classList.add('pointer-events-none', 'opacity-60');
+
+  document.getElementById('checkoutModal').dataset.courseId = c.id;
+
+  openModal('checkoutModal');
+}
+
+function openWebinar() {
+  document.getElementById('webinarForm').classList.remove('hidden');
+  document.getElementById('webinarForm').reset();
+  document.getElementById('webinarSuccess').classList.add('hidden');
+  renderWebinarSuccessRecommended();
+  openModal('webinarModal');
+}
+
+/* ================================================================
+   9. CLASSROOM SIDEBAR DRAWER
+   ================================================================ */
+function closeSidebarDrawer() {
+  document.getElementById('classroomSidebar').classList.add('-translate-x-full');
+  document.getElementById('classroomSidebarBackdrop').classList.add('hidden');
+}
+function toggleSidebarDrawer() {
+  const sb = document.getElementById('classroomSidebar');
+  const bd = document.getElementById('classroomSidebarBackdrop');
+  const isOpen = !sb.classList.contains('-translate-x-full');
+  if (isOpen) { closeSidebarDrawer(); }
+  else { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+}
+
+/* ================================================================
+   10. GLOBAL CLICK DELEGATION
+   ================================================================ */
+document.addEventListener('click', (e) => {
+  // Close buttons / backdrops
+  const closer = e.target.closest('[data-close]');
+  if (closer) { closeModal(closer.closest('.modal')); return; }
+
+  // Classroom: back
+  if (e.target.closest('#classroomBack')) { closeClassroom(); return; }
+
+  // Classroom: sidebar toggle
+  if (e.target.closest('#classroomSidebarToggle')) { toggleSidebarDrawer(); return; }
+  if (e.target.closest('#classroomSidebarBackdrop')) { closeSidebarDrawer(); return; }
+
+  // Classroom: tab switch
+  const tabBtn = e.target.closest('[data-classroom-tab]');
+  if (tabBtn) {
+    classroom.tab = tabBtn.dataset.classroomTab;
+    renderClassroom();
+    return;
+  }
+
+  // Classroom: module collapse
+  const modBtn = e.target.closest('.module-toggle');
+  if (modBtn) {
+    const panel = document.querySelector(`[data-module-panel="${modBtn.dataset.module}"]`);
+    const chev = modBtn.querySelector('.chev');
+    if (panel) {
+      const open = panel.classList.toggle('open');
+      if (chev) chev.style.transform = open ? 'rotate(90deg)' : '';
+      modBtn.setAttribute('aria-expanded', String(open));
+    }
+    return;
+  }
+
+  // Classroom: select lesson
+  const lessonBtn = e.target.closest('.lesson-item');
+  if (lessonBtn) {
+    classroom.currentLessonIdx = parseInt(lessonBtn.dataset.lesson, 10);
+    classroom.tab = 'lessons';
+    closeSidebarDrawer();
+    renderClassroom();
+
+    const c = coursesData.find(x => x.id === classroom.courseId);
+    if (c && !isCourseUnlocked(c.id)) {
+      const flat = flattenLessons(c);
+      const lesson = flat[classroom.currentLessonIdx];
+      if (lesson && !lesson.isFreePreview) {
+        openEnroll(c.id);
+      }
+    }
+    return;
+  }
+
+  // Classroom: mark complete
+  const completeBtn = e.target.closest('[data-complete]');
+  if (completeBtn) {
+    const idx = parseInt(completeBtn.dataset.complete, 10);
+    toggleLessonComplete(classroom.courseId, idx);
+    renderClassroom();
+    return;
+  }
+
+  // Classroom: next lesson
+  const nextBtn = e.target.closest('[data-next-lesson]');
+  if (nextBtn) {
+    classroom.currentLessonIdx = parseInt(nextBtn.dataset.nextLesson, 10);
+    classroom.tab = 'lessons';
+    renderClassroom();
+    document.getElementById('classroomContent').scrollTop = 0;
+    return;
+  }
+
+  // Classroom: quiz answer
+  const quizAns = e.target.closest('[data-quiz-answer]');
+  if (quizAns && !classroom.quizSubmitted) {
+    const [qIdx, oIdx] = quizAns.dataset.quizAnswer.split(':').map(Number);
+    classroom.quizAnswers[qIdx] = oIdx;
+    renderQuiz(coursesData.find(c => c.id === classroom.courseId));
+    return;
+  }
+
+  // Classroom: submit quiz
+  if (e.target.closest('#submitQuizBtn')) {
+    const quiz = coursesData.find(c => c.id === classroom.courseId).quiz || [];
+    const answered = Object.keys(classroom.quizAnswers).length;
+    if (answered < quiz.length) {
+      alert(`Please answer all ${quiz.length} questions before submitting.`);
+      return;
+    }
+    classroom.quizSubmitted = true;
+    renderQuiz(coursesData.find(c => c.id === classroom.courseId));
+    return;
+  }
+
+  // Classroom: reset quiz
+  if (e.target.closest('#resetQuizBtn')) {
+    classroom.quizAnswers = {};
+    classroom.quizSubmitted = false;
+    renderQuiz(coursesData.find(c => c.id === classroom.courseId));
+    return;
+  }
+
+  // Open classroom via any entry point
+  const classroomBtn = e.target.closest('[data-classroom]');
+  if (classroomBtn) { openClassroom(classroomBtn.dataset.classroom); return; }
+
+  // Open classroom at first free lesson
+  const freeLessonBtn = e.target.closest('[data-free-lesson]');
+  if (freeLessonBtn) {
+    const wm = document.getElementById('webinarModal');
+    if (wm && !wm.classList.contains('hidden')) closeModal(wm);
+    openClassroom(freeLessonBtn.dataset.freeLesson);
+    return;
+  }
+
+  // Checkout unlock
+  if (e.target.closest('#checkoutUnlockBtn')) {
+    const modal = document.getElementById('checkoutModal');
+    const c = coursesData.find(x => x.id === modal.dataset.courseId);
+    if (!c) return;
+    const input = document.getElementById('checkoutCode');
+    const msg   = document.getElementById('checkoutCodeMsg');
+    const ok = performUnlock(c.id, input.value, input, msg);
+    if (ok) {
+      setTimeout(() => {
+        closeModal('checkoutModal');
+        if (document.getElementById('classroomModal').classList.contains('hidden')) {
+          openClassroom(c.id);
+        }
+      }, 900);
+    }
+    return;
+  }
+
+  // Inline unlock (sidebar banner + locked lesson preview)
+  const unlockBtn = e.target.closest('[data-unlock]');
+  if (unlockBtn) {
+    const courseId = unlockBtn.dataset.unlock;
+    const inputId  = unlockBtn.dataset.unlockInput;
+    const msgId    = unlockBtn.dataset.unlockMsg;
+    const input    = document.getElementById(inputId);
+    const msg      = document.getElementById(msgId);
+    if (input) performUnlock(courseId, input.value, input, msg);
+    return;
+  }
+
+  // Enroll
+  const enr = e.target.closest('[data-enroll]');
+  if (enr) { openEnroll(enr.dataset.enroll); return; }
+
+  // Reserve webinar
+  const res = e.target.closest('[data-reserve]');
+  if (res) { openWebinar(); return; }
+
+  // Category filter
+  const chip = e.target.closest('.filter-btn');
+  if (chip) {
+    state.cat = chip.dataset.cat;
+    renderFilters();
+    renderCourses();
+    return;
+  }
+
+  // Reset filters
+  if (e.target.closest('#resetFilters')) {
+    state.cat = 'All';
+    state.q = '';
+    document.getElementById('searchInput').value = '';
+    renderFilters();
+    renderCourses();
+  }
+});
+
+/* Live-update the WhatsApp button as the student types name/email */
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'checkoutName' && e.target.id !== 'checkoutEmail') return;
+  const modal = document.getElementById('checkoutModal');
+  if (!modal || modal.classList.contains('hidden')) return;
+  const c = coursesData.find(x => x.id === modal.dataset.courseId);
+  if (!c) return;
+
+  const name  = document.getElementById('checkoutName').value.trim();
+  const email = document.getElementById('checkoutEmail').value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const ready = name.length > 0 && emailOk;
+
+  const wa = document.getElementById('checkoutWhatsApp');
+  wa.href = buildWhatsAppLink(c, name, email);
+  wa.classList.toggle('pointer-events-none', !ready);
+  wa.classList.toggle('opacity-60', !ready);
+});
+
+/* Escape key closes topmost modal */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const openModals = document.querySelectorAll('.modal:not(.hidden)');
+  if (openModals.length) {
+    closeModal(openModals[openModals.length - 1]);
+  } else if (!document.getElementById('classroomModal').classList.contains('hidden')) {
+    closeClassroom();
+  }
+});
+
+/* ================================================================
+   11. SEARCH
+   ================================================================ */
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  state.q = e.target.value;
+  renderCourses();
+});
+
+/* ================================================================
+   12. MOBILE NAV
+   ================================================================ */
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const iconMenu = document.getElementById('iconMenu');
+const iconClose = document.getElementById('iconClose');
+function setMenu(open) {
+  mobileMenu.classList.toggle('hidden', !open);
+  iconMenu.classList.toggle('hidden', open);
+  iconClose.classList.toggle('hidden', !open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => setMenu(false)));
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('shadow-lg', window.scrollY > 8);
+  navbar.classList.toggle('shadow-navy-900/5', window.scrollY > 8);
+}, { passive: true });
+
+/* ================================================================
+   13. WEBINAR COUNTDOWN
+   ================================================================ */
+const WEBINAR_START = (() => {
+  const d = new Date();
+  d.setDate(d.getDate() + 4);
+  d.setHours(19, 30, 0, 0);
+  return d;
+})();
+
+(function renderWebinarDate() {
+  const dateStr = WEBINAR_START.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+  const timeStr = WEBINAR_START.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  const full = `${dateStr} · ${timeStr} IST`;
+  const a = document.getElementById('webinarDate');
+  const b = document.getElementById('modalWebinarDate');
+  if (a) a.textContent = full;
+  if (b) b.textContent = full;
+})();
+
+const pad = (n) => String(n).padStart(2, '0');
+function tickCountdown() {
+  const diff = WEBINAR_START.getTime() - Date.now();
+  const dEl = document.getElementById('cdDays');
+  if (!dEl) return;
+  if (diff <= 0) { dEl.textContent = '00'; document.getElementById('cdHours').textContent = '00'; document.getElementById('cdMins').textContent = '00'; document.getElementById('cdSecs').textContent = '00'; return; }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const mins = Math.floor(diff / 60000) % 60;
+  const secs = Math.floor(diff / 1000) % 60;
+  dEl.textContent = pad(days);
+  document.getElementById('cdHours').textContent = pad(hours);
+  document.getElementById('cdMins').textContent = pad(mins);
+  document.getElementById('cdSecs').textContent = pad(secs);
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ================================================================
+   14. FAQ ACCORDION
+   ================================================================ */
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const panel = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-btn').forEach(other => {
+      if (other === btn) return;
+      other.setAttribute('aria-expanded', 'false');
+      other.nextElementSibling.style.maxHeight = '';
+      other.querySelector('.faq-icon').classList.remove('rotate-45');
+    });
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    panel.style.maxHeight = isOpen ? '' : panel.scrollHeight + 'px';
+    icon.classList.toggle('rotate-45', !isOpen);
+  });
+});
+
+/* ================================================================
+   15. WEBINAR FORM
+   ================================================================ */
+document.getElementById('webinarForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  f.classList.add('hidden');
+  document.getElementById('webinarSuccess').classList.remove('hidden');
+  renderWebinarSuccessRecommended();
+});
+
+/* ================================================================
+   16. BOOT
+   ================================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+if (typeof coursesData !== 'undefined' && coursesData.length) {
+  renderFilters();
+  renderCourses();
+  renderWebinarRecommended();
+  renderWebinarSuccessRecommended();
+}
+/* ================================================================
+   NEW: Animated lesson demos
+   ================================================================ */
+
+function buildLessonDemo(course) {
+  if (!course) return '';
+  if (course.id === 'web-design-fundamentals') return buildEyeDemo();
+  if (course.id === 'modern-js-react')         return buildReactDemo();
+  if (course.id === 'fullstack-architecture')  return buildFullstackDemo();
+  // Fallback for any future course without a built-in demo
+  return `
+    <div class="mt-6 aspect-video w-full rounded-2xl bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900 flex flex-col items-center justify-center text-center p-6">
+      <svg class="h-10 w-10 text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+      <p class="mt-2 text-sm font-semibold text-white/70">Video slot — paste your YouTube/Vimeo URL into <code class="rounded bg-white/10 px-1.5 py-0.5 text-[11px]">videoEmbedUrl</code></p>
+    </div>`;
+}
+
+/* ----------------------------------------------------------------
+   DEMO 1 · WEB DESIGN — F vs Z eye-tracking
+   ---------------------------------------------------------------- */
+function buildEyeDemo() {
+  return `
+  <div id="demo-eye" class="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
+      <div class="flex items-center gap-2">
+        <span class="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">Interactive · Eye Tracking</p>
+      </div>
+      <div class="flex gap-1 rounded-lg bg-white/5 p-0.5" id="eyeToggle">
+        <button type="button" data-eye-pattern="F" class="eye-btn rounded-md px-2.5 py-1 text-[10px] font-extrabold transition">F-Pattern</button>
+        <button type="button" data-eye-pattern="Z" class="eye-btn rounded-md px-2.5 py-1 text-[10px] font-extrabold transition">Z-Pattern</button>
+      </div>
+    </div>
+    <div class="relative aspect-video w-full">
+      <svg viewBox="0 0 400 240" class="h-full w-full" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="eyeGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="eyeTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Wireframe layout -->
+        <g stroke="rgba(255,255,255,0.1)" fill="rgba(255,255,255,0.03)" stroke-width="1">
+          <rect x="20" y="20" width="360" height="30" rx="4"/>
+          <rect x="30" y="28" width="40" height="14" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <rect x="80" y="28" width="40" height="14" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <rect x="130" y="28" width="40" height="14" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <rect x="20" y="70" width="240" height="16" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <rect x="20" y="92" width="180" height="12" rx="2" fill="rgba(255,255,255,0.05)"/>
+          <rect x="20" y="115" width="80" height="24" rx="6" fill="rgba(16,185,129,0.15)" stroke="rgba(16,185,129,0.4)"/>
+          <text x="60" y="130" text-anchor="middle" fill="rgba(16,185,129,0.9)" font-size="7" font-weight="bold">CTA</text>
+          <rect x="20" y="155" width="110" height="60" rx="4"/>
+          <rect x="145" y="155" width="110" height="60" rx="4"/>
+          <rect x="270" y="155" width="110" height="60" rx="4"/>
+        </g>
+
+        <!-- Decorative heat spots -->
+        <g opacity="0.25">
+          <circle cx="30" cy="35" r="14" fill="#10b981" filter="url(#eyeGlow)"/>
+          <circle cx="370" cy="35" r="9" fill="#10b981" filter="url(#eyeGlow)"/>
+          <circle cx="30" cy="75" r="7" fill="#10b981" filter="url(#eyeGlow)"/>
+          <circle cx="30" cy="210" r="7" fill="#10b981" filter="url(#eyeGlow)"/>
+        </g>
+
+        <!-- Hidden scan paths -->
+        <path id="eyePathF" d="M 30 35 L 370 35 M 30 75 L 240 75 M 30 75 L 30 210" fill="none" stroke="none"/>
+        <path id="eyePathZ" d="M 30 35 L 370 35 L 30 210 L 370 210" fill="none" stroke="none"/>
+
+        <!-- Trail -->
+        <path id="eyeTrail" d="" fill="none" stroke="url(#eyeTrailGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#eyeGlow)"/>
+
+        <!-- Eye dot -->
+        <circle id="eyeDot" cx="30" cy="35" r="5" fill="#34d399" filter="url(#eyeGlow)"/>
+        <circle id="eyeDotCore" cx="30" cy="35" r="2.5" fill="#ffffff"/>
+
+        <text id="eyeLabel" x="200" y="234" text-anchor="middle" fill="rgba(52,211,153,0.75)" font-size="8" font-family="monospace" font-weight="bold" letter-spacing="1.5">F-PATTERN · SCAN PATH</text>
+      </svg>
+    </div>
+  </div>`;
+}
+
+function initEyeDemo() {
+  const container = document.getElementById('demo-eye');
+  if (!container) return;
+
+  const dot      = container.querySelector('#eyeDot');
+  const dotCore  = container.querySelector('#eyeDotCore');
+  const trail    = container.querySelector('#eyeTrail');
+  const pathF    = container.querySelector('#eyePathF');
+  const pathZ    = container.querySelector('#eyePathZ');
+  const label    = container.querySelector('#eyeLabel');
+  const btns     = container.querySelectorAll('.eye-btn');
+
+  let pattern  = 'F';
+  let progress = 0;
+  let animId   = null;
+
+  function applyPattern(p) {
+    pattern  = p;
+    progress = 0;
+    trail.setAttribute('d', '');
+    trail.style.strokeDasharray = '';
+
+    btns.forEach(b => {
+      const active = b.dataset.eyePattern === p;
+      b.classList.toggle('bg-emerald-500', active);
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('text-emerald-300', !active);
+    });
+
+    if (label) {
+      label.textContent = (p === 'F' ? 'F-PATTERN' : 'Z-PATTERN') + ' · SCAN PATH';
+    }
+  }
+
+  function animate() {
+    if (!dot.isConnected) return;
+    const path   = pattern === 'F' ? pathF : pathZ;
+    const length = path.getTotalLength();
+
+    progress += 0.005;
+    if (progress > 1.15) progress = 0;
+
+    const p  = Math.min(progress, 1);
+    const pt = path.getPointAtLength(p * length);
+
+    dot.setAttribute('cx', pt.x);
+    dot.setAttribute('cy', pt.y);
+    dotCore.setAttribute('cx', pt.x);
+    dotCore.setAttribute('cy', pt.y);
+
+    if (p > 0) {
+      trail.setAttribute('d', path.getAttribute('d'));
+      trail.style.strokeDasharray = `${p * length} ${length * 2}`;
+    }
+
+    animId = requestAnimationFrame(animate);
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => applyPattern(b.dataset.eyePattern)));
+  applyPattern('F');
+  animate();
+}
+
+/* ----------------------------------------------------------------
+   DEMO 2 · REACT — component state → re-render flow
+   ---------------------------------------------------------------- */
+function buildReactDemo() {
+  return `
+  <div id="demo-react" class="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
+      <div class="flex items-center gap-2">
+        <span class="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">Interactive · Re-render Flow</p>
+      </div>
+      <button type="button" id="reactPlayBtn" class="rounded-md bg-emerald-500 px-3 py-1 text-[10px] font-extrabold text-white transition hover:bg-emerald-400">▶ Play</button>
+    </div>
+    <div class="relative aspect-video w-full">
+      <svg viewBox="0 0 400 240" class="h-full w-full" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="reactGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <marker id="reactArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(255,255,255,0.4)"/>
+          </marker>
+        </defs>
+
+        <g id="reactNodes">
+          <g data-react-node="0" transform="translate(20, 80)">
+            <rect width="70" height="60" rx="8" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.5)" stroke-width="1.5"/>
+            <text x="35" y="26" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="9" font-weight="bold">useState</text>
+            <text x="35" y="40" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">setCount()</text>
+            <circle cx="35" cy="52" r="3" fill="rgba(59,130,246,0.8)"/>
+          </g>
+          <g data-react-node="1" transform="translate(115, 80)">
+            <rect width="70" height="60" rx="8" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.5)" stroke-width="1.5"/>
+            <text x="35" y="26" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="9" font-weight="bold">Component</text>
+            <text x="35" y="40" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">re-renders</text>
+            <circle cx="35" cy="52" r="3" fill="rgba(168,85,247,0.8)"/>
+          </g>
+          <g data-react-node="2" transform="translate(210, 80)">
+            <rect width="70" height="60" rx="8" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.5)" stroke-width="1.5"/>
+            <text x="35" y="26" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="9" font-weight="bold">Virtual DOM</text>
+            <text x="35" y="40" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">diffs tree</text>
+            <circle cx="35" cy="52" r="3" fill="rgba(16,185,129,0.8)"/>
+          </g>
+          <g data-react-node="3" transform="translate(305, 80)">
+            <rect width="70" height="60" rx="8" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.5)" stroke-width="1.5"/>
+            <text x="35" y="26" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="9" font-weight="bold">Real DOM</text>
+            <text x="35" y="40" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">patches</text>
+            <circle cx="35" cy="52" r="3" fill="rgba(245,158,11,0.8)"/>
+          </g>
+        </g>
+
+        <g stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none">
+          <path d="M 90 110 L 115 110" marker-end="url(#reactArrow)"/>
+          <path d="M 185 110 L 210 110" marker-end="url(#reactArrow)"/>
+          <path d="M 280 110 L 305 110" marker-end="url(#reactArrow)"/>
+        </g>
+
+        <path d="M 340 140 L 340 195 L 55 195 L 55 140" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="200" y="188" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="7" font-family="monospace">user interaction triggers a new render</text>
+
+        <path id="reactForwardPath" d="M 55 110 L 340 110" fill="none" stroke="none"/>
+
+        <circle id="reactPacket" cx="55" cy="110" r="5" fill="#a855f7" filter="url(#reactGlow)" opacity="0"/>
+
+        <text id="reactStatus" x="200" y="225" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8" font-family="monospace" font-weight="bold" letter-spacing="1">CLICK PLAY TO BEGIN</text>
+      </svg>
+    </div>
+  </div>`;
+}
+
+function initReactDemo() {
+  const container = document.getElementById('demo-react');
+  if (!container) return;
+
+  const packet      = container.querySelector('#reactPacket');
+  const forwardPath = container.querySelector('#reactForwardPath');
+  const status      = container.querySelector('#reactStatus');
+  const playBtn     = container.querySelector('#reactPlayBtn');
+  const nodes       = container.querySelectorAll('[data-react-node]');
+
+  const steps = [
+    { at: 0,    text: '1. setState triggers on user click', node: 0 },
+    { at: 0.33, text: '2. Component re-executes',           node: 1 },
+    { at: 0.66, text: '3. Virtual DOM diffs trees',         node: 2 },
+    { at: 1.0,  text: '4. Real DOM patches changes',        node: 3 }
+  ];
+
+  let progress = 0;
+  let playing  = false;
+  let animId   = null;
+
+  function highlightNode(idx) {
+    nodes.forEach(n => {
+      const active = parseInt(n.dataset.reactNode, 10) === idx;
+      const rect = n.querySelector('rect');
+      rect.style.fill        = active ? 'rgba(16,185,129,0.25)' : '';
+      rect.style.stroke      = active ? '#34d399' : '';
+      rect.style.strokeWidth = active ? '2' : '';
+    });
+  }
+
+  function reset() {
+    progress = 0;
+    playing  = false;
+    packet.setAttribute('opacity', '0');
+    highlightNode(-1);
+    status.textContent = 'CLICK PLAY TO BEGIN';
+    playBtn.textContent = '▶ Play';
+    if (animId) cancelAnimationFrame(animId);
+  }
+
+  function animate() {
+    if (!packet.isConnected || !playing) return;
+    const length = forwardPath.getTotalLength();
+    progress += 0.008;
+
+    if (progress >= 1) {
+      progress = 1;
+      playing  = false;
+      playBtn.textContent = '↻ Replay';
+      status.textContent = 'COMPLETE · re-render cycle finished';
+      highlightNode(3);
+      return;
+    }
+
+    const pt = forwardPath.getPointAtLength(progress * length);
+    packet.setAttribute('cx', pt.x);
+    packet.setAttribute('cy', pt.y);
+    packet.setAttribute('opacity', '1');
+
+    let currentStep = steps[0];
+    for (const s of steps) if (progress >= s.at) currentStep = s;
+    status.textContent = currentStep.text;
+    highlightNode(currentStep.node);
+
+    animId = requestAnimationFrame(animate);
+  }
+
+  function play() {
+    if (progress >= 1) reset();
+    playing = true;
+    packet.setAttribute('opacity', '1');
+    playBtn.textContent = '⏸ Pause';
+    animate();
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) {
+      playing = false;
+      playBtn.textContent = '▶ Play';
+      if (animId) cancelAnimationFrame(animId);
+    } else {
+      play();
+    }
+  });
+
+  reset();
+}
+
+/* ----------------------------------------------------------------
+   DEMO 3 · FULLSTACK — request packet round-trip
+   ---------------------------------------------------------------- */
+function buildFullstackDemo() {
+  return `
+  <div id="demo-fs" class="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
+      <div class="flex items-center gap-2">
+        <span class="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">Interactive · Request Flow</p>
+      </div>
+      <button type="button" id="fsPlayBtn" class="rounded-md bg-emerald-500 px-3 py-1 text-[10px] font-extrabold text-white transition hover:bg-emerald-400">▶ Play</button>
+    </div>
+    <div class="relative aspect-video w-full">
+      <svg viewBox="0 0 400 240" class="h-full w-full" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="fsGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <marker id="fsArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(255,255,255,0.4)"/>
+          </marker>
+        </defs>
+
+        <g id="fsNodes">
+          <g data-fs-node="0" transform="translate(15, 55)">
+            <rect width="80" height="55" rx="8" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.5)" stroke-width="1.5"/>
+            <text x="40" y="24" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="10" font-weight="bold">Browser</text>
+            <text x="40" y="38" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">:client</text>
+          </g>
+          <g data-fs-node="1" transform="translate(115, 55)">
+            <rect width="80" height="55" rx="8" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.5)" stroke-width="1.5"/>
+            <text x="40" y="24" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="10" font-weight="bold">API</text>
+            <text x="40" y="38" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">:server</text>
+          </g>
+          <g data-fs-node="2" transform="translate(215, 55)">
+            <rect width="80" height="55" rx="8" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.5)" stroke-width="1.5"/>
+            <text x="40" y="24" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="10" font-weight="bold">Cache</text>
+            <text x="40" y="38" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">:redis</text>
+          </g>
+          <g data-fs-node="3" transform="translate(315, 55)">
+            <rect width="80" height="55" rx="8" fill="rgba(236,72,153,0.1)" stroke="rgba(236,72,153,0.5)" stroke-width="1.5"/>
+            <text x="40" y="24" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="10" font-weight="bold">Database</text>
+            <text x="40" y="38" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7">:postgres</text>
+          </g>
+        </g>
+
+        <g stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none">
+          <path d="M 95 82 L 115 82" marker-end="url(#fsArrow)"/>
+          <path d="M 195 82 L 215 82" marker-end="url(#fsArrow)"/>
+          <path d="M 295 82 L 315 82" marker-end="url(#fsArrow)"/>
+        </g>
+
+        <path d="M 355 110 L 355 195 L 55 195 L 55 110" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="200" y="188" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="7" font-family="monospace">response returns to client</text>
+
+        <path id="fsForwardPath" d="M 55 82 L 355 82" fill="none" stroke="none"/>
+        <path id="fsReturnPath"  d="M 355 82 L 355 195 L 55 195 L 55 82" fill="none" stroke="none"/>
+
+        <circle id="fsPacket" cx="55" cy="82" r="5" fill="#34d399" filter="url(#fsGlow)" opacity="0"/>
+
+        <text id="fsStatus" x="200" y="225" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8" font-family="monospace" font-weight="bold" letter-spacing="1">CLICK PLAY TO BEGIN</text>
+      </svg>
+    </div>
+  </div>`;
+}
+
+function initFullstackDemo() {
+  const container = document.getElementById('demo-fs');
+  if (!container) return;
+
+  const packet      = container.querySelector('#fsPacket');
+  const forwardPath = container.querySelector('#fsForwardPath');
+  const returnPath  = container.querySelector('#fsReturnPath');
+  const status      = container.querySelector('#fsStatus');
+  const playBtn     = container.querySelector('#fsPlayBtn');
+  const nodes       = container.querySelectorAll('[data-fs-node]');
+
+  const forwardSteps = [
+    { at: 0,    text: '1. Client sends GET /courses',    node: 0 },
+    { at: 0.3,  text: '2. API receives request',         node: 1 },
+    { at: 0.6,  text: '3. API checks cache (MISS)',      node: 2 },
+    { at: 0.95, text: '4. Cache forwards to database',   node: 3 }
+  ];
+  const returnSteps = [
+    { at: 0,    text: '5. Database returns rows',        node: 3 },
+    { at: 0.3,  text: '6. Cache populates entries',      node: 2 },
+    { at: 0.6,  text: '7. API formats JSON',             node: 1 },
+    { at: 0.95, text: '8. Browser renders response',     node: 0 }
+  ];
+
+  let phase    = 'forward'; // 'forward' | 'return' | 'done'
+  let progress = 0;
+  let playing  = false;
+  let animId   = null;
+
+  function highlightNode(idx) {
+    nodes.forEach(n => {
+      const active = parseInt(n.dataset.fsNode, 10) === idx;
+      const rect = n.querySelector('rect');
+      rect.style.fill        = active ? 'rgba(16,185,129,0.25)' : '';
+      rect.style.stroke      = active ? '#34d399' : '';
+      rect.style.strokeWidth = active ? '2' : '';
+    });
+  }
+
+  function reset() {
+    phase    = 'forward';
+    progress = 0;
+    playing  = false;
+    packet.setAttribute('opacity', '0');
+    highlightNode(-1);
+    status.textContent = 'CLICK PLAY TO BEGIN';
+    playBtn.textContent = '▶ Play';
+    if (animId) cancelAnimationFrame(animId);
+  }
+
+  function animate() {
+    if (!packet.isConnected || !playing) return;
+
+    if (phase === 'forward') {
+      const length = forwardPath.getTotalLength();
+      progress += 0.008;
+      if (progress >= 1) {
+        progress = 0;
+        phase = 'return';
+        animId = requestAnimationFrame(animate);
+        return;
+      }
+      const pt = forwardPath.getPointAtLength(progress * length);
+      packet.setAttribute('cx', pt.x);
+      packet.setAttribute('cy', pt.y);
+      packet.setAttribute('opacity', '1');
+
+      let currentStep = forwardSteps[0];
+      for (const s of forwardSteps) if (progress >= s.at) currentStep = s;
+      status.textContent = currentStep.text;
+      highlightNode(currentStep.node);
+
+    } else if (phase === 'return') {
+      const length = returnPath.getTotalLength();
+      progress += 0.008;
+      if (progress >= 1) {
+        phase   = 'done';
+        playing = false;
+        playBtn.textContent = '↻ Replay';
+        status.textContent  = 'COMPLETE · round-trip finished';
+        highlightNode(-1);
+        packet.setAttribute('opacity', '0');
+        return;
+      }
+      const pt = returnPath.getPointAtLength(progress * length);
+      packet.setAttribute('cx', pt.x);
+      packet.setAttribute('cy', pt.y);
+      packet.setAttribute('opacity', '1');
+
+      let currentStep = returnSteps[0];
+      for (const s of returnSteps) if (progress >= s.at) currentStep = s;
+      status.textContent = currentStep.text;
+      highlightNode(currentStep.node);
+    }
+
+    animId = requestAnimationFrame(animate);
+  }
+
+  function play() {
+    if (phase === 'done') reset();
+    playing = true;
+    packet.setAttribute('opacity', '1');
+    playBtn.textContent = '⏸ Pause';
+    animate();
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) {
+      playing = false;
+      playBtn.textContent = '▶ Play';
+      if (animId) cancelAnimationFrame(animId);
+    } else {
+      play();
+    }
+  });
+
+  reset();
+}
+
+function initLessonDemo(course) {
+  if (!course) return;
+  if (course.id === 'web-design-fundamentals') initEyeDemo();
+  else if (course.id === 'modern-js-react')         initReactDemo();
+  else if (course.id === 'fullstack-architecture')  initFullstackDemo();
+}
+
+
+/* ================================================================
+   UPDATED: renderLesson  (replaces the existing function entirely)
+   ================================================================ */
+function renderLesson(course, flat, flatIdx) {
+  const lesson = flat[flatIdx];
+  const content = document.getElementById('classroomContent');
+  if (!lesson) { content.innerHTML = ''; return; }
+
+  const isLocked = !lesson.isFreePreview && !isCourseUnlocked(course.id);
+  const isDone = isLessonComplete(course.id, flatIdx);
+
+  if (isLocked) {
+    content.innerHTML = `
+      <div class="mx-auto max-w-3xl p-6 sm:p-10">
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
+          <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-amber-100 text-amber-600">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <h2 class="mt-4 text-lg font-extrabold text-navy-900">This lesson is locked</h2>
+          <p class="mt-2 text-sm text-slate-600">“${lesson.title}” is part of the paid course. Enroll to unlock every lesson, live critiques and lifetime access.</p>
+          <button type="button" data-enroll="${course.id}" class="mt-5 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600">
+            Enroll Now · ${money(course.price)}
+          </button>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5">
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Already enrolled?</p>
+          <p class="mt-1 text-xs text-slate-600">Enter your access code to unlock every lesson instantly.</p>
+          <div class="mt-2 flex gap-2">
+            <input id="lessonUnlockCode" type="text" placeholder="Enter access code" autocomplete="off"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold uppercase tracking-wider text-navy-900 outline-none transition placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+            <button type="button" data-unlock="${course.id}" data-unlock-input="lessonUnlockCode" data-unlock-msg="lessonUnlockMsg"
+              class="shrink-0 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800">Unlock</button>
+          </div>
+          <p id="lessonUnlockMsg" class="mt-2 hidden text-xs font-semibold"></p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  /* NEW: video OR animated demo */
+  const videoBlock = lesson.videoEmbedUrl
+    ? `<div class="mt-6 aspect-video w-full overflow-hidden rounded-2xl bg-black">
+         <iframe src="${lesson.videoEmbedUrl}" title="${lesson.title}" class="h-full w-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+       </div>`
+    : buildLessonDemo(course);
+
+  content.innerHTML = `
+    <article class="mx-auto max-w-3xl p-6 sm:p-10">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider">
+        <span class="text-emerald-600">${lesson.moduleTitle}</span>
+        ${lesson.isFreePreview ? `<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-700">Free Preview</span>` : ''}
+        ${isDone ? `<span class="rounded-full bg-emerald-500 px-2 py-0.5 text-white">Completed</span>` : ''}
+      </div>
+      <h1 class="mt-2 text-2xl font-extrabold leading-tight text-navy-900 sm:text-3xl">${lesson.title}</h1>
+      <p class="mt-1 text-sm font-semibold text-slate-500">${lesson.duration}</p>
+
+      ${videoBlock}
+
+      <div class="mt-8 space-y-4">
+        ${lesson.content.split('\n\n').map(p => `<p class="leading-relaxed text-slate-700">${p.replace(/\n/g, '<br>')}</p>`).join('')}
+      </div>
+
+      <div class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+        <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Key Takeaways</h3>
+        <ul class="mt-3 space-y-2">
+          ${lesson.takeaways.map(t => `<li class="flex items-start gap-2 text-sm leading-relaxed text-emerald-900"><span class="mt-0.5 shrink-0 text-emerald-600">${CHECK}</span><span>${t}</span></li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-navy-200 bg-navy-50 p-5">
+        <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-navy-700">Your Action Exercise</h3>
+        <p class="mt-2 text-sm leading-relaxed text-navy-900">${lesson.exercise}</p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6">
+        <button type="button" data-complete="${flatIdx}" class="inline-flex items-center gap-2 rounded-xl ${isDone ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-600'} px-6 py-3 text-sm font-bold transition">
+          ${isDone ? CHECK : ''} ${isDone ? 'Completed — click to undo' : 'Mark Lesson Complete'}
+        </button>
+        ${flatIdx < flat.length - 1 ? `<button type="button" data-next-lesson="${flatIdx + 1}" class="inline-flex items-center gap-1.5 rounded-xl border-2 border-navy-900 px-6 py-3 text-sm font-bold text-navy-900 transition hover:bg-navy-900 hover:text-white">Next Lesson ${CHEV}</button>` : ''}
+        <button type="button" data-enroll="${course.id}" class="ml-auto rounded-xl bg-navy-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-800">Enroll in Full Course</button>
+      </div>
+    </article>`;
+
+  /* NEW: wire up the interactive demo */
+  if (!lesson.videoEmbedUrl) {
+    initLessonDemo(course);
+  }
+}</script>
+
+</body>
+</html>
